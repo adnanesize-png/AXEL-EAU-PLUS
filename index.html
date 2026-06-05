@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXEL EAU PLUS — L'eau pour l'Afrique</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue-deep: #0D1B3E;
+    --blue-brand: #0A4DB8;
+    --blue-mid: #1A73E8;
+    --blue-light: #4A9FFF;
+    --blue-ice: #E8F4FE;
+    --blue-pale: #F4F9FF;
+    --gold: #E8AC2A;
+    --gold-light: #F5C84A;
+    --white: #FFFFFF;
+    --text-dark: #0D1B3E;
+    --text-mid: #2E4A7A;
+    --text-muted: #6B8BAE;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 70px;
+    background: rgba(13,27,62,.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--blue-brand), var(--blue-mid));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: 16px;
+    color: white; letter-spacing: .04em;
+  }
+  .nav-logo-text span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,.75); text-decoration: none;
+    font-size: 13px; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--blue-deep);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: 12px; letter-spacing: .08em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 10px 22px; border-radius: 4px;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(150deg, #040D1E 0%, #0A2E6E 40%, #0A4DB8 80%, #1A73E8 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+  }
+  .hero-waves {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 180px; pointer-events: none;
+  }
+  .hero-circles {
+    position: absolute; top: 0; right: -100px; bottom: 0;
+    width: 60%; pointer-events: none; opacity: .08;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 620px;
+    animation: fadeUp .9s ease both;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,172,42,.15);
+    border: 1px solid rgba(232,172,42,.35);
+    border-radius: 100px;
+    padding: 6px 16px; margin-bottom: 28px;
+    font-size: 11px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s infinite;
+  }
+  .hero-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: 900; line-height: 1.05;
+    color: white; margin-bottom: 20px;
+    letter-spacing: -.02em;
+  }
+  .hero-title .accent { color: var(--gold); display: block; }
+  .hero-subtitle {
+    font-size: clamp(15px, 1.8vw, 18px);
+    font-weight: 300; line-height: 1.75;
+    color: rgba(232,244,254,.75);
+    margin-bottom: 40px; max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--blue-deep);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 15px 32px; border-radius: 5px;
+    transition: all .2s; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,172,42,.3); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,.35);
+    color: white; background: transparent;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600; font-size: 13px; letter-spacing: .06em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 15px 32px; border-radius: 5px;
+    transition: all .2s; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.6); }
+  .hero-stats {
+    position: absolute; right: 5%; bottom: 80px; z-index: 2;
+    display: flex; gap: 12px;
+    animation: fadeUp 1s .3s ease both;
+  }
+  .stat-card {
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 12px; padding: 20px 24px; text-align: center;
+  }
+  .stat-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px; font-weight: 900; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; color: rgba(232,244,254,.65);
+    margin-top: 4px; letter-spacing: .08em; text-transform: uppercase;
+  }
+
+  /* ─── SECTIONS COMMUNES ─── */
+  section { padding: 100px 5%; }
+  .section-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--blue-brand);
+    background: var(--blue-ice); border-radius: 100px;
+    padding: 6px 16px; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800; line-height: 1.15;
+    color: var(--text-dark); margin-bottom: 16px;
+    letter-spacing: -.02em;
+  }
+  .section-title .highlight { color: var(--blue-brand); }
+  .section-desc {
+    font-size: 16px; font-weight: 300; line-height: 1.8;
+    color: var(--text-muted); max-width: 520px;
+  }
+  .text-center { text-align: center; }
+  .text-center .section-desc { margin: 0 auto; }
+
+  /* ─── À PROPOS ─── */
+  #about { background: var(--blue-pale); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; margin-top: 60px;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-main-card {
+    background: linear-gradient(135deg, var(--blue-deep), var(--blue-brand));
+    border-radius: 20px; padding: 48px 40px;
+    position: relative; overflow: hidden;
+  }
+  .about-card-quote {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px; font-weight: 700;
+    color: white; line-height: 1.4; margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+  .about-card-quote em { color: var(--gold); font-style: normal; }
+  .about-card-sub {
+    font-size: 13px; color: rgba(232,244,254,.65);
+    letter-spacing: .08em; text-transform: uppercase;
+    font-weight: 600; position: relative; z-index: 1;
+  }
+  .about-card-bg {
+    position: absolute; right: -30px; bottom: -30px;
+    width: 180px; height: 180px; opacity: .07;
+  }
+  .about-float-card {
+    position: absolute; bottom: -24px; right: -24px;
+    background: var(--gold);
+    border-radius: 12px; padding: 18px 22px;
+    box-shadow: 0 12px 32px rgba(232,172,42,.3);
+  }
+  .about-float-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 28px; font-weight: 900; color: var(--blue-deep);
+  }
+  .about-float-txt {
+    font-size: 11px; font-weight: 700; color: var(--blue-deep);
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .about-points { display: flex; flex-direction: column; gap: 28px; }
+  .about-point { display: flex; gap: 16px; align-items: flex-start; }
+  .about-point-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: var(--blue-ice); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .about-point-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px; font-weight: 700; color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .about-point-desc {
+    font-size: 14px; color: var(--text-muted); line-height: 1.7;
+  }
+
+  /* ─── PRODUITS ─── */
+  #products { background: white; }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 56px;
+  }
+  .product-card {
+    border: 1.5px solid #E0EBF8;
+    border-radius: 16px; padding: 36px 28px;
+    transition: all .3s; position: relative; overflow: hidden;
+    background: white;
+  }
+  .product-card:hover {
+    border-color: var(--blue-brand);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(10,77,184,.12);
+  }
+  .product-card.featured {
+    background: linear-gradient(150deg, var(--blue-deep), var(--blue-brand));
+    border-color: transparent;
+  }
+  .product-icon { font-size: 44px; margin-bottom: 20px; }
+  .product-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px; font-weight: 800;
+    color: var(--text-dark); margin-bottom: 8px;
+  }
+  .product-card.featured .product-name { color: white; }
+  .product-desc {
+    font-size: 14px; color: var(--text-muted);
+    line-height: 1.7; margin-bottom: 20px;
+  }
+  .product-card.featured .product-desc { color: rgba(232,244,254,.7); }
+  .product-badge {
+    display: inline-block;
+    font-size: 10px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; padding: 5px 12px; border-radius: 100px;
+  }
+  .badge-available { background: #E3F9ED; color: #1A7A45; }
+  .badge-soon { background: rgba(232,172,42,.2); color: var(--gold); border: 1px solid rgba(232,172,42,.4); }
+  .badge-available-w { background: rgba(255,255,255,.15); color: rgba(255,255,255,.9); }
+  .product-sizes {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px;
+  }
+  .size-tag {
+    background: var(--blue-ice); color: var(--blue-brand);
+    font-size: 11px; font-weight: 700;
+    padding: 4px 10px; border-radius: 100px;
+  }
+  .product-card.featured .size-tag {
+    background: rgba(255,255,255,.12); color: rgba(255,255,255,.85);
+  }
+
+  /* ─── SOCIATY ─── */
+  #sociaty {
+    background: linear-gradient(150deg, #040D1E 0%, #0A2E6E 50%, #083580 100%);
+    position: relative; overflow: hidden;
+  }
+  .sociaty-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center; margin-top: 60px;
+  }
+  .sociaty-content .section-title { color: white; }
+  .sociaty-content .section-desc { color: rgba(232,244,254,.7); }
+  .sociaty-steps {
+    display: flex; flex-direction: column; gap: 0; margin-top: 40px;
+  }
+  .sociaty-step {
+    display: flex; gap: 20px; align-items: flex-start;
+    position: relative; padding-bottom: 32px;
+  }
+  .sociaty-step:last-child { padding-bottom: 0; }
+  .sociaty-step:not(:last-child)::after {
+    content: ''; position: absolute;
+    left: 19px; top: 44px; bottom: 0; width: 1px;
+    background: rgba(255,255,255,.15);
+  }
+  .step-num {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 900; color: var(--blue-deep);
+    position: relative; z-index: 1;
+  }
+  .step-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px; font-weight: 700; color: white; margin-bottom: 4px;
+  }
+  .step-desc { font-size: 13px; color: rgba(232,244,254,.6); line-height: 1.6; }
+  .sociaty-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .soc-card {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px; padding: 24px 20px;
+    transition: all .3s;
+  }
+  .soc-card:hover {
+    background: rgba(255,255,255,.1);
+    border-color: rgba(232,172,42,.3);
+  }
+  .soc-card-icon { font-size: 28px; margin-bottom: 12px; }
+  .soc-card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 700; color: white; margin-bottom: 6px;
+  }
+  .soc-card-desc { font-size: 12px; color: rgba(232,244,254,.55); line-height: 1.6; }
+
+  /* ─── INVEST ─── */
+  #invest { background: var(--blue-ice); }
+  .invest-hero {
+    background: linear-gradient(135deg, var(--blue-deep), var(--blue-brand));
+    border-radius: 24px; padding: 64px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    margin-top: 60px;
+    position: relative; overflow: hidden;
+  }
+  .invest-hero::before {
+    content: '';
+    position: absolute; right: -80px; top: -80px;
+    width: 360px; height: 360px; border-radius: 50%;
+    background: rgba(255,255,255,.04);
+  }
+  .invest-hero::after {
+    content: '';
+    position: absolute; right: 40px; bottom: -60px;
+    width: 220px; height: 220px; border-radius: 50%;
+    background: rgba(232,172,42,.06);
+  }
+  .invest-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 900; color: white; line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .invest-title span { color: var(--gold); }
+  .invest-desc {
+    font-size: 15px; color: rgba(232,244,254,.75);
+    line-height: 1.8; margin-bottom: 32px;
+  }
+  .invest-points { display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1; }
+  .invest-point {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; color: rgba(232,244,254,.85);
+  }
+  .invest-point-check {
+    width: 22px; height: 22px; flex-shrink: 0;
+    background: rgba(232,172,42,.2); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--gold);
+  }
+
+  /* ─── VISION ─── */
+  #vision { background: white; }
+  .vision-timeline {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 64px; position: relative;
+  }
+  .vision-timeline::before {
+    content: '';
+    position: absolute; top: 28px; left: 12.5%; right: 12.5%; height: 2px;
+    background: linear-gradient(90deg, var(--blue-ice), var(--blue-brand), var(--gold));
+  }
+  .vision-step { text-align: center; padding: 0 16px; }
+  .vision-dot {
+    width: 56px; height: 56px; border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; position: relative; z-index: 1;
+  }
+  .vd-1 { background: var(--blue-ice); }
+  .vd-2 { background: var(--blue-brand); }
+  .vd-3 { background: var(--blue-deep); }
+  .vd-4 { background: var(--gold); }
+  .vision-phase {
+    font-size: 10px; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .vision-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px; font-weight: 800;
+    color: var(--text-dark); margin-bottom: 8px;
+  }
+  .vision-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ─── MARQUES ─── */
+  #brands { background: var(--blue-pale); padding: 60px 5%; }
+  .brands-title {
+    font-size: 12px; font-weight: 700; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--text-muted);
+    text-align: center; margin-bottom: 32px;
+  }
+  .brands-row {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    justify-content: center; align-items: center;
+  }
+  .brand-pill {
+    background: white; border: 1px solid #D8E8F8;
+    border-radius: 100px; padding: 10px 24px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 700; color: var(--blue-brand);
+    transition: all .2s;
+  }
+  .brand-pill:hover {
+    background: var(--blue-brand); color: white;
+    border-color: var(--blue-brand);
+    transform: scale(1.04);
+  }
+
+  /* ─── CTA FINAL ─── */
+  #cta {
+    background: linear-gradient(150deg, #040D1E, #0A4DB8);
+    padding: 120px 5%; text-align: center; position: relative; overflow: hidden;
+  }
+  #cta::before {
+    content: '💧';
+    position: absolute; font-size: 320px; opacity: .03;
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: 900; color: white; line-height: 1.1;
+    margin-bottom: 20px; letter-spacing: -.02em;
+    position: relative; z-index: 1;
+  }
+  .cta-title span { color: var(--gold); }
+  .cta-desc {
+    font-size: 17px; color: rgba(232,244,254,.7);
+    line-height: 1.7; max-width: 500px;
+    margin: 0 auto 44px; position: relative; z-index: 1;
+  }
+  .cta-actions {
+    display: flex; gap: 14px; justify-content: center;
+    flex-wrap: wrap; position: relative; z-index: 1;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060F22;
+    padding: 64px 5% 32px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+  .footer-brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px; font-weight: 800; color: white;
+    margin-bottom: 12px;
+  }
+  .footer-brand-name span { color: var(--gold); }
+  .footer-brand-desc {
+    font-size: 13px; color: rgba(255,255,255,.4);
+    line-height: 1.7; max-width: 260px; margin-bottom: 20px;
+  }
+  .footer-tagline {
+    font-size: 11px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--gold);
+    opacity: .7;
+  }
+  .footer-col-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: rgba(255,255,255,.4);
+    margin-bottom: 18px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    text-decoration: none; font-size: 13px;
+    color: rgba(255,255,255,.55); transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.07);
+    padding-top: 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,.25); }
+  .footer-holding {
+    font-size: 12px; color: rgba(255,255,255,.25);
+    font-style: italic;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(.8); }
+  }
+  @keyframes waveMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .wave-anim { animation: waveMove 8s linear infinite; }
+
+  /* ─── REVEAL ON SCROLL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .about-grid, .sociaty-grid, .invest-hero,
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .vision-timeline { grid-template-columns: 1fr 1fr; }
+    .vision-timeline::before { display: none; }
+    .nav-links { display: none; }
+    .hero-stats { position: static; margin-top: 48px; }
+    #hero { flex-direction: column; align-items: flex-start; }
+    .invest-hero { padding: 40px 28px; }
+  }
+  @media (max-width: 600px) {
+    .products-grid, .vision-timeline { grid-template-columns: 1fr; }
+    .sociaty-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="18" height="22" viewBox="0 0 18 22">
+        <path d="M9 1C9 1 1 10.5 1 15A8 8 0 0 0 17 15C17 10.5 9 1 9 1Z" fill="rgba(232,244,254,.9)"/>
+        <path d="M3 16.5Q6 14.5 9 16.5Q12 18.5 15 16.5" fill="none" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text">AXEL <span>EAU PLUS</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#products">Produits</a></li>
+    <li><a href="#sociaty">SOCIATY</a></li>
+    <li><a href="#invest">Investir</a></li>
+    <li><a href="#vision">Vision</a></li>
+  </ul>
+  <a href="https://wa.me/2290147025622" target="_blank" class="nav-cta">Nous contacter</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <!-- Cercles décoratifs -->
+  <svg class="hero-circles" viewBox="0 0 600 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="400" cy="350" r="280" stroke="white" stroke-width="1"/>
+    <circle cx="400" cy="350" r="200" stroke="white" stroke-width="0.8"/>
+    <circle cx="400" cy="350" r="120" stroke="white" stroke-width="0.6"/>
+    <circle cx="400" cy="350" r="50" fill="white" opacity=".3"/>
+    <path d="M200 350 Q300 250 400 350 Q500 450 600 350" stroke="white" stroke-width="1.2" fill="none"/>
+    <path d="M200 390 Q300 290 400 390 Q500 490 600 390" stroke="white" stroke-width="0.7" fill="none"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Division de AXEL HOLDING · Bénin
+    </div>
+    <h1 class="hero-title">
+      L'eau potable<br>
+      pour toute
+      <span class="accent">l'Afrique.</span>
+    </h1>
+    <p class="hero-subtitle">
+      AXEL EAU PLUS développe la plus grande infrastructure africaine de distribution et production d'eau domestique — De l'idée à l'impact.
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">
+        Découvrir nos produits
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#invest" class="btn-outline">
+        AXEL PACK INVEST
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M3 7l5-5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-number">5+</div>
+      <div class="stat-label">Marques distribuées</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">3</div>
+      <div class="stat-label">Gammes à venir</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Vision panafricaine</div>
+    </div>
+  </div>
+
+  <!-- Vagues animées -->
+  <svg class="hero-waves" viewBox="0 0 1440 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 80 Q180 20 360 80 Q540 140 720 80 Q900 20 1080 80 Q1260 140 1440 80 L1440 180 L0 180 Z" fill="rgba(10,77,184,.3)"/>
+    <path d="M0 100 Q180 50 360 100 Q540 150 720 100 Q900 50 1080 100 Q1260 150 1440 100 L1440 180 L0 180 Z" fill="rgba(8,53,128,.5)"/>
+    <path d="M0 120 Q180 80 360 120 Q540 160 720 120 Q900 80 1080 120 Q1260 160 1440 120 L1440 180 L0 180 Z" fill="white"/>
+  </svg>
+</section>
+
+<!-- ═══ MARQUES PARTENAIRES ═══ -->
+<div id="brands">
+  <div class="brands-title">Marques actuellement distribuées</div>
+  <div class="brands-row">
+    <div class="brand-pill">FIFA</div>
+    <div class="brand-pill">Kuwabo</div>
+    <div class="brand-pill">Contesse</div>
+    <div class="brand-pill">Possotomè</div>
+    <div class="brand-pill">+ AXEL WATER (bientôt)</div>
+  </div>
+</div>
+
+<!-- ═══ À PROPOS ═══ -->
+<section id="about">
+  <div class="reveal">
+    <div class="section-tag">Notre mission</div>
+    <h2 class="section-title">Construire des systèmes<br><span class="highlight">africains modernes</span></h2>
+    <p class="section-desc">AXEL EAU PLUS est une division stratégique de AXEL HOLDING spécialisée dans la production, la distribution et le développement de solutions hydriques destinées au marché africain.</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-visual reveal">
+      <div class="about-main-card">
+        <div class="about-card-quote">
+          « Construire des systèmes africains <em>modernes, durables</em> et stratégiques. »
+        </div>
+        <div class="about-card-sub">— AXEL HOLDING</div>
+        <svg class="about-card-bg" viewBox="0 0 180 180" fill="none">
+          <circle cx="90" cy="90" r="80" stroke="white" stroke-width="2"/>
+          <circle cx="90" cy="90" r="50" stroke="white" stroke-width="1.5"/>
+          <path d="M30 90 Q60 50 90 90 Q120 130 150 90" stroke="white" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div class="about-float-card">
+        <div class="about-float-num">2025</div>
+        <div class="about-float-txt">Fondée au Bénin</div>
+      </div>
+    </div>
+    <div class="about-points reveal">
+      <div class="about-point">
+        <div class="about-point-icon">💧</div>
+        <div>
+          <div class="about-point-title">Production & Distribution</div>
+          <div class="about-point-desc">Un modèle hybride : distribution de marques partenaires aujourd'hui, production sous la marque AXEL demain — pour une autonomie totale.</div>
+        </div>
+      </div>
+      <div class="about-point">
+        <div class="about-point-icon">🌍</div>
+        <div>
+          <div class="about-point-title">Vision panafricaine</div>
+          <div class="about-point-desc">Devenir la plus grande infrastructure africaine de distribution d'eau domestique et développer un écosystème industriel moderne.</div>
+        </div>
+      </div>
+      <div class="about-point">
+        <div class="about-point-icon">📦</div>
+        <div>
+          <div class="about-point-title">Écosystème complet</div>
+          <div class="about-point-desc">Eau, jus naturels, produits laitiers — une expansion progressive vers les besoins essentiels des populations africaines.</div>
+        </div>
+      </div>
+      <div class="about-point">
+        <div class="about-point-icon">🤝</div>
+        <div>
+          <div class="about-point-title">Investissement privé</div>
+          <div class="about-point-desc">Le programme AXEL PACK INVEST permet à chaque investisseur de participer concrètement à la construction de cette infrastructure.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRODUITS ═══ -->
+<section id="products">
+  <div class="reveal text-center">
+    <div class="section-tag">Nos produits</div>
+    <h2 class="section-title">Une gamme complète<br><span class="highlight">pour chaque besoin</span></h2>
+    <p class="section-desc">Des solutions hydriques et alimentaires pensées pour les ménages, entreprises et institutions africaines.</p>
+  </div>
+  <div class="products-grid reveal">
+
+    <div class="product-card">
+      <div class="product-icon">🛍️</div>
+      <div class="product-name">Eau en sachet</div>
+      <div class="product-desc">Le produit phare de notre activité de distribution. Pack de 20 sachets, accessible partout au Bénin via notre réseau SOCIATY.</div>
+      <span class="product-badge badge-available">Disponible maintenant</span>
+    </div>
+
+    <div class="product-card featured">
+      <div class="product-icon">💧</div>
+      <div class="product-name">AXEL WATER</div>
+      <div class="product-desc">Notre propre gamme d'eau minérale en bidon, produite sous la marque AXEL EAU PLUS. Qualité premium, plusieurs formats.</div>
+      <span class="product-badge badge-soon">Lancement bientôt</span>
+      <div class="product-sizes">
+        <span class="size-tag">75 cl</span>
+        <span class="size-tag">1,5 L</span>
+        <span class="size-tag">5 L</span>
+        <span class="size-tag">10 L</span>
+        <span class="size-tag">25 L</span>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">🍹</div>
+      <div class="product-name">AXEL JUICE</div>
+      <div class="product-desc">Une gamme de jus naturels africains — Ananas, Citron, Mangue, Orange, Gingembre. Les saveurs authentiques du continent.</div>
+      <span class="product-badge badge-soon">En développement</span>
+    </div>
+
+    <div class="product-card">
+      <div class="product-icon">🥛</div>
+      <div class="product-name">AXEL MILK</div>
+      <div class="product-desc">Lait, yaourt et lait chocolaté — des produits laitiers de qualité pour compléter notre écosystème alimentaire.</div>
+      <span class="product-badge badge-soon">En développement</span>
+    </div>
+
+    <div class="product-card" style="grid-column: span 2;">
+      <div class="product-icon">🏭</div>
+      <div class="product-name">Marques distribuées</div>
+      <div class="product-desc">Dans le cadre de notre réseau SOCIATY, AXEL EAU PLUS assure la distribution de plusieurs marques d'eaux minérales reconnues sur le marché béninois : FIFA, Kuwabo, Contesse et Possotomè — en formats 75 cl et 1,5 L.</div>
+      <span class="product-badge badge-available">Distribution active</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ PROGRAMME SOCIATY ═══ -->
+<section id="sociaty">
+  <div class="sociaty-grid">
+    <div class="sociaty-content">
+      <div class="reveal">
+        <div class="section-tag" style="background:rgba(232,172,42,.15); color:var(--gold);">Programme SOCIATY</div>
+        <h2 class="section-title">Notre réseau<br>de distribution</h2>
+        <p class="section-desc">SOCIATY est le moteur de croissance commerciale d'AXEL EAU PLUS — une force de vente de proximité capable d'atteindre rapidement les consommateurs.</p>
+      </div>
+      <div class="sociaty-steps reveal">
+        <div class="sociaty-step">
+          <div class="step-num">1</div>
+          <div>
+            <div class="step-title">Prospection & Développement</div>
+            <div class="step-desc">Identification des zones à forte demande et développement de points de vente partenaires.</div>
+          </div>
+        </div>
+        <div class="sociaty-step">
+          <div class="step-num">2</div>
+          <div>
+            <div class="step-title">Prise de commandes & Suivi</div>
+            <div class="step-desc">Gestion des commandes clients et suivi terrain avec remontée d'informations continues.</div>
+          </div>
+        </div>
+        <div class="sociaty-step">
+          <div class="step-num">3</div>
+          <div>
+            <div class="step-title">Distribution directe</div>
+            <div class="step-desc">Livraison directe chez les commerçants, ménages et institutions partenaires.</div>
+          </div>
+        </div>
+        <div class="sociaty-step">
+          <div class="step-num">4</div>
+          <div>
+            <div class="step-title">Expansion régionale</div>
+            <div class="step-desc">Déploiement progressif du réseau vers les marchés régionaux puis continentaux.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sociaty-cards reveal">
+      <div class="soc-card">
+        <div class="soc-card-icon">📍</div>
+        <div class="soc-card-title">Couverture locale</div>
+        <div class="soc-card-desc">Présence dans les quartiers, marchés et zones résidentielles du Bénin.</div>
+      </div>
+      <div class="soc-card">
+        <div class="soc-card-icon">📈</div>
+        <div class="soc-card-title">Croissance rapide</div>
+        <div class="soc-card-desc">Un modèle conçu pour scaler rapidement sur d'autres pays africains.</div>
+      </div>
+      <div class="soc-card">
+        <div class="soc-card-icon">🤝</div>
+        <div class="soc-card-title">Partenariats solides</div>
+        <div class="soc-card-desc">Réseau de revendeurs et points de vente partenaires en expansion constante.</div>
+      </div>
+      <div class="soc-card">
+        <div class="soc-card-icon">📊</div>
+        <div class="soc-card-title">Données terrain</div>
+        <div class="soc-card-desc">Collecte d'informations pour optimiser les zones de distribution prioritaires.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INVEST ═══ -->
+<section id="invest">
+  <div class="reveal text-center">
+    <div class="section-tag">Investissement</div>
+    <h2 class="section-title">AXEL <span class="highlight">PACK INVEST</span></h2>
+    <p class="section-desc">Participez à la construction de l'infrastructure hydrique africaine de demain.</p>
+  </div>
+  <div class="invest-hero reveal">
+    <div>
+      <h3 class="invest-title">Investissez dans<br>l'avenir de <span>l'eau africaine</span></h3>
+      <p class="invest-desc">AXEL PACK INVEST est un programme d'investissement privé développé par AXEL HOLDING pour permettre à des investisseurs visionnaires de participer au développement du réseau AXEL EAU PLUS.</p>
+      <a href="https://wa.me/2290147025622?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20programme%20AXEL%20PACK%20INVEST." target="_blank" class="btn-primary" style="background:var(--gold); color:var(--blue-deep);">
+        Rejoindre le programme
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="invest-points">
+      <div class="invest-point">
+        <div class="invest-point-check">✓</div>
+        Financement de l'expansion du réseau SOCIATY
+      </div>
+      <div class="invest-point">
+        <div class="invest-point-check">✓</div>
+        Participation à la construction des infrastructures industrielles
+      </div>
+      <div class="invest-point">
+        <div class="invest-point-check">✓</div>
+        Contribution au développement de la marque AXEL en Afrique
+      </div>
+      <div class="invest-point">
+        <div class="invest-point-check">✓</div>
+        Cercle privé d'investisseurs stratégiques
+      </div>
+      <div class="invest-point">
+        <div class="invest-point-check">✓</div>
+        Système d'investissement structuré et transparent
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ VISION ═══ -->
+<section id="vision">
+  <div class="reveal text-center">
+    <div class="section-tag">Notre vision</div>
+    <h2 class="section-title">De l'idée <span class="highlight">à l'impact</span></h2>
+    <p class="section-desc">Une feuille de route claire pour construire la plus grande infrastructure africaine de distribution d'eau.</p>
+  </div>
+  <div class="vision-timeline reveal">
+    <div class="vision-step">
+      <div class="vision-dot vd-1">🌱</div>
+      <div class="vision-phase">Phase 1 — Aujourd'hui</div>
+      <div class="vision-title">Distribution active</div>
+      <div class="vision-desc">Commercialisation de marques partenaires via le réseau SOCIATY au Bénin.</div>
+    </div>
+    <div class="vision-step">
+      <div class="vision-dot vd-2">🏭</div>
+      <div class="vision-phase">Phase 2 — Court terme</div>
+      <div class="vision-title">Production propre</div>
+      <div class="vision-desc">Lancement d'AXEL WATER et construction des premières unités de production.</div>
+    </div>
+    <div class="vision-step">
+      <div class="vision-dot vd-3">🚀</div>
+      <div class="vision-phase">Phase 3 — Moyen terme</div>
+      <div class="vision-title">Expansion régionale</div>
+      <div class="vision-desc">Déploiement du réseau dans les pays voisins. Lancement d'AXEL JUICE et AXEL MILK.</div>
+    </div>
+    <div class="vision-step">
+      <div class="vision-dot vd-4">🌍</div>
+      <div class="vision-phase">Phase 4 — Vision finale</div>
+      <div class="vision-title">Infrastructure panafricaine</div>
+      <div class="vision-desc">Réseau continental garantissant l'accès à l'eau potable dans toutes les localités africaines.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA FINAL ═══ -->
+<section id="cta">
+  <h2 class="cta-title">Prêt à faire partie<br>de <span>l'aventure</span> ?</h2>
+  <p class="cta-desc">Que vous soyez client, distributeur ou investisseur — rejoignez AXEL EAU PLUS et participez à la transformation hydrique de l'Afrique.</p>
+  <div class="cta-actions">
+    <a href="https://wa.me/2290147025622?text=Bonjour%2C%20je%20souhaite%20contacter%20AXEL%20EAU%20PLUS." target="_blank" class="btn-primary">Nous contacter</a>
+    <a href="https://wa.me/2290147025622?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20programme%20AXEL%20PACK%20INVEST." target="_blank" class="btn-outline">Programme INVEST</a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">AXEL <span>EAU PLUS</span></div>
+      <p class="footer-brand-desc">Division stratégique de AXEL HOLDING, spécialisée dans la production et distribution d'eau potable et de produits de consommation essentiels pour l'Afrique.</p>
+      <div class="footer-tagline">De l'idée à l'impact</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigation</div>
+      <ul class="footer-links">
+        <li><a href="#about">À propos</a></li>
+        <li><a href="#products">Produits</a></li>
+        <li><a href="#sociaty">Programme SOCIATY</a></li>
+        <li><a href="#invest">AXEL PACK INVEST</a></li>
+        <li><a href="#vision">Notre vision</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Gammes futures</div>
+      <ul class="footer-links">
+        <li><a href="#">AXEL WATER</a></li>
+        <li><a href="#">AXEL JUICE</a></li>
+        <li><a href="#">AXEL MILK</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="#">Bénin, Afrique de l'Ouest</a></li>
+        <li><a href="https://wa.me/2290147025622" target="_blank">+229 0147025622</a></li>
+        <li><a href="https://wa.me/2290147025622?text=Bonjour%2C%20je%20souhaite%20devenir%20distributeur." target="_blank">Devenir distributeur</a></li>
+        <li><a href="https://wa.me/2290147025622?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20programme%20AXEL%20PACK%20INVEST." target="_blank">Investir avec nous</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 AXEL EAU PLUS. Tous droits réservés.</div>
+    <div class="footer-holding">Une division de AXEL HOLDING — PDG : HOUNZOUNKIN AXEL ABDUL-LYAZ</div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
